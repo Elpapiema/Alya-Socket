@@ -14,16 +14,7 @@ Fecha de integración: 2026-11-28
 - `Store`: `makeInMemoryStore`, diccionario ordenado y repositorio de objetos; exportados desde la entrada principal.
 - `getLinkPreview`: extracción de metadatos HTML sin dependencia adicional.
 - `HttpError`: error HTTP compatible con consumidores que esperan la forma de Boom (`isBoom`, `output`, `statusCode`).
-- Soporte para el contenedor protobuf `audioStickerMessage`: recepción, normalización y envío mediante `audioSticker: true` junto a un `sticker`.
-
-Ejemplo de envío:
-
-```js
-await sock.sendMessage(jid, {
-  sticker: { url: './sticker.webp' },
-  audioSticker: true
-})
-```
+- `StickerMessage.audioMessage`: campo protobuf para adjuntar una pista de audio al sticker. Es compatible con el flujo de `prepareWAMessageMedia()` + `generateWAMessageFromContent()` de la MOD.
 
 ## Novedades MOD revisadas, pendientes de portado específico
 

@@ -141,8 +141,6 @@ export type AnyMediaMessageContent = (({
 } | ({
     sticker: WAMediaUpload;
     isAnimated?: boolean;
-    /** Wrap the sticker in WhatsApp's audio-sticker container. */
-    audioSticker?: boolean;
 } & WithDimensions) | ({
     document: WAMediaUpload;
     mimetype: string;
