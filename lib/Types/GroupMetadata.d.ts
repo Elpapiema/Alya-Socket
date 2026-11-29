@@ -1,30 +1,34 @@
-import { Contact } from './Contact';
-export type GroupParticipant = (Contact & {
+import type { Contact } from './Contact.js';
+import type { WAMessageAddressingMode } from './Message.js';
+export type GroupParticipant = Contact & {
     isAdmin?: boolean;
     isSuperAdmin?: boolean;
     admin?: 'admin' | 'superadmin' | null;
-    jid?: string;
-    lid?: string;
-});
+};
 export type ParticipantAction = 'add' | 'remove' | 'promote' | 'demote' | 'modify';
 export type RequestJoinAction = 'created' | 'revoked' | 'rejected';
 export type RequestJoinMethod = 'invite_link' | 'linked_group_join' | 'non_admin_add' | undefined;
 export interface GroupMetadata {
     id: string;
+    notify?: string;
     /** group uses 'lid' or 'pn' to send messages */
-    addressingMode: 'pn' | 'lid';
+    addressingMode?: WAMessageAddressingMode;
     owner: string | undefined;
-    ownerLid?: string | undefined;
+    ownerPn?: string | undefined;
+    ownerUsername?: string | undefined;
+    owner_country_code?: string | undefined;
     subject: string;
     /** group subject owner */
     subjectOwner?: string;
-    subjectOwnerLid?: string;
+    subjectOwnerPn?: string;
+    subjectOwnerUsername?: string;
     /** group subject modification date */
     subjectTime?: number;
     creation?: number;
     desc?: string;
     descOwner?: string;
-    descOwnerLid?: string;
+    descOwnerPn?: string;
+    descOwnerUsername?: string;
     descId?: string;
     descTime?: number;
     /** if this group is part of a community, it returns the jid of the community to which it belongs */
@@ -48,6 +52,8 @@ export interface GroupMetadata {
     inviteCode?: string;
     /** the person who added you to group or changed some setting in group */
     author?: string;
+    authorPn?: string;
+    authorUsername?: string;
 }
 export interface WAGroupCreateResponse {
     status: number;
@@ -62,3 +68,4 @@ export interface GroupModificationResponse {
         [key: string]: {};
     };
 }
+//# sourceMappingURL=GroupMetadata.d.ts.map
